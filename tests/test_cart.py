@@ -5,14 +5,15 @@ import data
 
 
 def test_add_two_items_to_cart(page):
-    LoginPage(page).open()
-    LoginPage(page).login(data.USER, data.PASSWORD)
+    lp = LoginPage(page)
+    lp.open()
+    lp.login(data.USER, data.PASSWORD)
 
     inv = InventoryPage(page)
     for name in data.PRODUCTS:
         inv.add_to_cart_by_name(name)
 
-    assert inv.cart_badge_count() == 2
+    assert inv.cart_badge_count() == len(data.PRODUCTS)
 
     cart = CartPage(page)
     cart.open()
