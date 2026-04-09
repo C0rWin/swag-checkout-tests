@@ -3,6 +3,7 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
@@ -12,7 +13,6 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          # 3.11 — pinning explicitly because actions defaults change
           python-version: '3.11'
 
       - name: install deps
