@@ -6,8 +6,6 @@ import data
 
 
 class TestCheckout:
-    # collected on first add_to_cart and reused for the assertion
-    # later. saves us re-adding items in setup.
     cart_items = []
 
     def test_full_checkout_flow(self, page):
@@ -20,8 +18,12 @@ class TestCheckout:
         inv.add_to_cart_by_name(item)
         TestCheckout.cart_items.append(item)
 
+        print('badge:', inv.cart_badge_count())   # debug
+
         cart = CartPage(page)
         cart.open()
+
+        print('cart names:', cart.item_names())   # debug
 
         page.locator('[data-test="checkout"]').click()
         co = CheckoutPage(page)
