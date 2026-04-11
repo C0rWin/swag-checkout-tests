@@ -25,7 +25,7 @@ class TestCheckout:
 
         page.locator('[data-test="checkout"]').click()
         co = CheckoutPage(page)
-        co.fill_info('jane', 'doe', '00000')
+        co.fill_info('jane', 'doe', '10001')
         co.finish()
 
         assert 'Thank you' in co.confirmation_text()
