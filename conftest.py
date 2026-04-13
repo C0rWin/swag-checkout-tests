@@ -21,8 +21,7 @@ def context(browser):
 @pytest.fixture
 def page(context):
     p = context.new_page()
-    # clearing cookies between tests since context is shared.
-    # should be enough for our login state.
     context.clear_cookies()
+    print(p.url)   # debug — remove when stable
     yield p
     p.close()
