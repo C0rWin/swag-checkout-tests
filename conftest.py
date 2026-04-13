@@ -12,8 +12,7 @@ def browser():
 
 @pytest.fixture(scope='session')
 def context(browser):
-    # session-scoped — saves ~3s per test on context creation,
-    # measurable speedup on the suite
+    # session-scoped to avoid recreating context every test
     ctx = browser.new_context()
     yield ctx
     ctx.close()
@@ -22,5 +21,8 @@ def context(browser):
 @pytest.fixture
 def page(context):
     p = context.new_page()
+    # clearing cookies between tests since context is shared.
+    # should be enough for our login state.
+    context.clear_cookies()
     yield p
     p.close()
