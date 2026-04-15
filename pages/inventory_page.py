@@ -9,7 +9,6 @@ class InventoryPage:
         return self.page.locator('[data-test="inventory-item"]').count()
 
     def add_to_cart_by_name(self, name):
-        # data-test pattern: add-to-cart-<slugified-name>
         slug = name.lower().replace(' ', '-')
         self.page.locator(f'[data-test="add-to-cart-{slug}"]').click()
 
@@ -18,3 +17,14 @@ class InventoryPage:
         if badge.count() == 0:
             return 0
         return int(badge.text_content())
+
+    def sort_by(self, value):
+        # accepted values: az, za, lohi, hilo
+        self.page.locator('[data-test="product-sort-container"]').select_option(value)
+
+    def visible_prices(self):
+        loc = self.page.locator('[data-test="inventory-item-price"]')
+        out = []
+        for i in range(loc.count()):
+            out.append(float(loc.nth(i).text_content().replace('$', '')))
+        return out
