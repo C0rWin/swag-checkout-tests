@@ -19,7 +19,6 @@ class InventoryPage:
         return int(badge.text_content())
 
     def sort_by(self, value):
-        # accepted values: az, za, lohi, hilo
         self.page.locator('[data-test="product-sort-container"]').select_option(value)
 
     def visible_prices(self):
@@ -28,3 +27,8 @@ class InventoryPage:
         for i in range(loc.count()):
             out.append(float(loc.nth(i).text_content().replace('$', '')))
         return out
+
+    def logout(self):
+        # open burger menu and click logout
+        self.page.locator('#react-burger-menu-btn').click()
+        self.page.locator('#logout_sidebar_link').click()
