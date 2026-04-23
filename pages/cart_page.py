@@ -8,3 +8,8 @@ class CartPage:
     def item_names(self):
         loc = self.page.locator('[data-test="inventory-item-name"]')
         return [loc.nth(i).text_content() for i in range(loc.count())]
+
+    def remove_button_for(self, name):
+        # was "remove_botton_for" — fixed typo
+        slug = name.lower().replace(' ', '-')
+        return self.page.locator(f'[data-test="remove-{slug}"]')
