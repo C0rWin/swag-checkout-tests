@@ -1,5 +1,6 @@
 name: ci
 
+# TODO: this whole pipeline takes way too long. caching? matrix split?
 on:
   push:
   pull_request:
