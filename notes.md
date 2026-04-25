@@ -14,3 +14,5 @@ things I've noticed but havent fixed:
 - maybe split api + ui into different jobs? api takes 2s, ui takes 8min.
 - look into pytest-playwright instead of bare playwright. would clean
   up some of the fixture noise.
+
+leaving here for now — picking back up next sprint.
