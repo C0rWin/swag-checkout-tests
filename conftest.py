@@ -12,8 +12,7 @@ def browser():
 
 @pytest.fixture(scope='session')
 def context(browser):
-    # session-scoped to avoid recreating context every test
-    # FIXME: revisit, not sure this is right
+    # session-scoped to avoid recreating context every test (FIXME revisit)
     ctx = browser.new_context()
     yield ctx
     ctx.close()

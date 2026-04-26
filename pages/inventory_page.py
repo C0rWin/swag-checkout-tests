@@ -29,6 +29,6 @@ class InventoryPage:
         return out
 
     def logout(self):
-        # TODO: this works locally 99% of the time, dunno why CI hates it
+        # TODO works on my machine, ci sometimes complains
         self.page.locator('#react-burger-menu-btn').click()
         self.page.locator('#logout_sidebar_link').click()
